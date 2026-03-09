@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holographic 3D Character</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color:white;
+    text-align:center;
+    padding: 20px;
+  }
+
+  h1 { margin-bottom: 5px; font-size: 28px; }
+  p { font-size: 16px; margin: 2px 0 15px 0; }
+
+  .character-container {
+    display: inline-block;
+    perspective: 1500px; /* deeper perspective for realistic 3D */
+    margin-bottom: 20px;
+  }
+
+  .card {
+    width: 320px;
+    height: 480px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.15));
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255,255,255,0.1) inset;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    display: block;
+    border-radius: 20px 20px 0 0;
+    backface-visibility: hidden;
+  }
+
+  .card-content {
+    padding: 15px;
+    text-align: left;
+  }
+
+  .shine {
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+    pointer-events: none;
+    transform: translateZ(0);
+    transition: opacity 0.1s;
+  }
+
+  audio { margin-top: 10px; outline: none; }
+</style>
+</head>
+<body>
+
+<h1 id="name">GOWTHAM SHANKAR</h1>
+<p id="bio">JAI BABU</p>
+
+<div class="character-container" id="container">
+  <div class="card" id="card">
+    <div class="shine" id="shine"></div>
+    <img id="characterImage" src="BOB.jpeg" alt="Character Image">
+    <div class="card-content">
+      <h3>Description</h3>
+      <p id="BABUB ANTE BABU A,APPUDU VACCHAMU ANI KADHU ANNAYA BULLETU DIGINDA LEDHA">This is the character description. Describe abilities, story, or personality here.</p>
+    </div>
+  </div>
+</div>
+
+<audio id="characterAudio" controls>
+  <source src="ATHADU2.mpeg" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+const card = document.getElementById('card');
+const container = document.getElementById('container');
+const shine = document.getElementById('shine');
+
+// 3D tilt & shine effect
+container.addEventListener('mousemove', (e)=>{
+  const rect = container.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const centerX = rect.width/2;
+  const centerY = rect.height/2;
+
+  // Card tilt
+  const rotateX = ((y - centerY)/centerY) * 15;
+  const rotateY = ((x - centerX)/centerX) * 15;
+  card.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg)`;
+
+  // Shine position
+  const shineX = (x / rect.width) * 100;
+  const shineY = (y / rect.height) * 100;
+  shine.style.background = `radial-gradient(circle at ${shineX}% ${shineY}%, rgba(255,255,255,0.35), rgba(255,255,255,0))`;
+});
+
+// Reset on mouse leave
+container.addEventListener('mouseleave', ()=>{
+  card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  shine.style.background = 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3), rgba(255,255,255,0))';
+});
+</script>
+
+</body>
+</html>
